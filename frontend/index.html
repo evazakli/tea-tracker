@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Çay Bahçesi Takip | Rize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SOL KENAR ÇUBUĞU: teraslanmış çay bahçesi imgesinden ilham alan basamaklı yapı -->
+  <aside class="terrace-nav" id="terraceNav">
+    <div class="terrace-brand">
+      <span class="brand-mark">🍃</span>
+      <div>
+        <div class="brand-name">Çay Bahçesi Takip</div>
+        <div class="brand-sub">Rize · Sürgün Sezonu Yönetimi</div>
+      </div>
+    </div>
+
+    <nav class="terrace-steps">
+      <button class="step active" data-view="dashboard"><i class="fa-solid fa-mountain-sun"></i><span>Panorama</span></button>
+      <button class="step" data-view="gardens"><i class="fa-solid fa-seedling"></i><span>Bahçeler</span></button>
+      <button class="step" data-view="personnel"><i class="fa-solid fa-user-group"></i><span>Personel</span></button>
+      <button class="step" data-view="seasons"><i class="fa-solid fa-calendar-days"></i><span>Hasat Dönemleri</span></button>
+      <button class="step" data-view="garden_seasons"><i class="fa-solid fa-link"></i><span>Bahçe-Dönem</span></button>
+      <button class="step" data-view="tasks"><i class="fa-solid fa-list-check"></i><span>Görevler</span></button>
+      <button class="step" data-view="transport"><i class="fa-solid fa-truck"></i><span>Nakliye</span></button>
+      <button class="step" data-view="companies"><i class="fa-solid fa-industry"></i><span>Alım Evleri</span></button>
+      <button class="step" data-view="sales"><i class="fa-solid fa-sack-dollar"></i><span>Satışlar</span></button>
+      <button class="step" data-view="expenses"><i class="fa-solid fa-money-bill-trend-down"></i><span>Giderler</span></button>
+      <button class="step" data-view="incomes"><i class="fa-solid fa-money-bill-trend-up"></i><span>Diğer Gelirler</span></button>
+      <button class="step" data-view="pruning_activities"><i class="fa-solid fa-scissors"></i><span>Budama</span></button>
+      <button class="step" data-view="reports"><i class="fa-solid fa-chart-line"></i><span>Raporlar</span></button>
+      <button class="step" data-view="excel"><i class="fa-solid fa-file-excel"></i><span>Excel Aktarım</span></button>
+    </nav>
+
+    <div class="terrace-footer">
+      <span id="apiStatusDot" class="status-dot"></span>
+      <span id="apiStatusText">API bağlantısı kontrol ediliyor…</span>
+    </div>
+  </aside>
+
+  <!-- ANA İÇERİK -->
+  <main class="content">
+    <header class="content-header">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menüyü aç/kapat"><i class="fa-solid fa-bars"></i></button>
+      <h1 id="viewTitle">Panorama</h1>
+      <p id="viewSubtitle" class="view-subtitle">Tüm bahçelerin ve sezonun genel görünümü</p>
+    </header>
+
+    <div id="viewRoot" class="view-root">
+      <!-- Görünümler app.js tarafından buraya render edilir -->
+    </div>
+  </main>
+</div>
+
+<!-- Kayıt ekleme/düzenleme modali -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Yeni Kayıt</h3>
+      <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="modalForm" class="modal-form"></form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Bu uygulamada Firestore'a yalnızca backend (Flask + firebase-admin) erişir.
+// Admin SDK, güvenlik kurallarını (security rules) tamamen atlar; bu kurallar
+// yalnızca birinin ileride bir istemci SDK'sıyla (web/mobil) doğrudan
+// Firestore'a bağlanmaya çalışması ihtimaline karşı bir güvenlik ağıdır.
+// Varsayılan: tüm doğrudan istemci erişimini reddet.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
